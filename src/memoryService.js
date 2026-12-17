@@ -1,10 +1,20 @@
-const DB_NAME = "aids-ca-memory";
+let memoryOwner = null;
 const DB_VERSION = 1;
 const STORE = "memories";
 
+export function setMemoryOwner(ownerId) {
+  if (!ownerId || !/^[A-Za-z0-9_-]+$/.test(ownerId)) {
+    throw new Error("A valid authenticated memory owner is required.");
+  }
+  memoryOwner = ownerId;
+}
+
 function openDatabase() {
+  if (!memoryOwner) {
+    return Promise.reject(new Error("Memory storage is unavailable until authentication."));
+  }
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    const request = indexedDB.open(`personal-bot-memory-${memoryOwner}`, DB_VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE)) {
@@ -123,7 +133,7 @@ export function extractMemory(text) {
 
 export async function exportMemories() {
   const memories = await listMemories();
-  return JSON.stringify({ app: "AIDS CA", version: 1, exportedAt: new Date().toISOString(), memories }, null, 2);
+  return JSON.stringify({ app: "PERSONAL BOT", version: 1, exportedAt: new Date().toISOString(), memories }, null, 2);
 }
 
 export async function importMemories(jsonText) {

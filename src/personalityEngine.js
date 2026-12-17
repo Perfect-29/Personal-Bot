@@ -1,3 +1,5 @@
+import { buildStudyAssistantPrompt } from "./aiPrompt.js";
+
 export const PERSONALITIES = [
   "Auto",
   "Friendly",
@@ -101,8 +103,6 @@ export function adaptDialogue(reply, personality, language, memories = []) {
   return reply + memoryHint;
 }
 
-export function buildContextPrompt({ language, personality, mood, memories, history }) {
-  const recent = history.slice(-6).map((item) => `${item.role}: ${item.text}`).join("\n");
-  const memoryText = memories.map((item) => `${item.category}: ${item.value}`).join("; ");
-  return `You are AIDS CA, a respectful Tamil-English college friend. Language=${language}; Personality=${personality}; Mood=${mood}. Saved memories=${memoryText || "none"}.\nRecent conversation:\n${recent}\nRespond briefly, naturally, and in the detected language style.`;
+export function buildContextPrompt(context) {
+  return buildStudyAssistantPrompt(context);
 }

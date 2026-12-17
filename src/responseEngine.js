@@ -1,4 +1,4 @@
-import dialogueData from "./dialogues.json";
+import dialogueData from "./dialogues.json" with { type: "json" };
 
 const [WHAT, WHY, BAD_BEHAVIOR, DOING_NOTHING, COME_FAST, TIME, COME_HERE, GREETING, EXPECTED_MORE, DISAPPOINTED] =
   dialogueData.dialogues;
@@ -7,53 +7,53 @@ const intentRules = [
   {
     id: "disappointed",
     patterns: [
-      /\b(didn't expect|did not expect|expected more)\b/,
+      /^\s*(?:i didn't expect that|i did not expect that|i expected more)\s*[.!?]*$/i,
     ],
     replies: [DISAPPOINTED],
   },
   {
     id: "disappointed-you",
-    patterns: [/\b(disappoint(?:ed)? you|let you down)\b/],
+    patterns: [/^\s*(?:i disappointed you|i let you down)\s*[.!?]*$/i],
     replies: [EXPECTED_MORE],
   },
   {
     id: "late",
-    patterns: [/\b(late|running behind|hurry|come fast)\b/],
+    patterns: [/^\s*(?:(?:i am|i'm|im) late|running late|hurry(?: up)?|come fast|i came late to class)\s*[.!?]*$/i],
     replies: [COME_FAST],
   },
   {
     id: "time",
-    patterns: [/\b(time|management|schedule|deadline|on time)\b/],
+    patterns: [/^\s*(?:time management|need time management|help with time management|schedule|deadline|on time)\s*[.!?]*$/i],
     replies: [TIME],
   },
   {
     id: "doing-nothing",
-    patterns: [/\b(nothing|idle|just sitting|not doing anything)\b/],
+    patterns: [/^\s*(?:i am just sitting|i'm just sitting|i am doing nothing|i'm doing nothing|nothing|idle)\s*[.!?]*$/i],
     replies: [DOING_NOTHING],
   },
   {
     id: "come-here",
-    patterns: [/\b(can i come|may i come|come there|come here|come to you)\b/],
+    patterns: [/^\s*(?:can i come(?: there)?|may i come(?: there)?|come there|come here|come to you)\s*[.!?]*$/i],
     replies: [COME_HERE],
   },
   {
     id: "why",
-    patterns: [/^\s*why\b/, /\bwhy are you angry\b/],
+    patterns: [/^\s*why are you angry\s*[!?]*$/i],
     replies: [WHY, WHAT],
   },
   {
     id: "question",
-    patterns: [/\?/, /\b(what happened|what|huh|angry)\b/],
+    patterns: [/^\s*(?:what happened|huh)\s*[.!?]*$/i],
     replies: [WHAT, WHY],
   },
   {
     id: "mistake",
-    patterns: [/\b(mistake|messed up|failed|wrong|careless|bad behavior|behaviour|behavoir)\b/],
+    patterns: [/^\s*(?:i made a mistake|i messed up|i failed|i was careless|that was bad behavior|that was bad behaviour)\s*[.!?]*$/i],
     replies: [BAD_BEHAVIOR],
   },
   {
     id: "greeting",
-    patterns: [/\b(hi|hello|hey|good morning|good afternoon)\b/],
+    patterns: [/^\s*(?:hi|hello|hey|good morning|good afternoon)(?: there)?\s*[.!?]*$/i],
     replies: [GREETING],
   },
 ];
