@@ -1,4 +1,4 @@
-# PERSONAL BOT
+# Personal Bot
 
 PERSONAL BOT is a Google-only authenticated personal assistant, backed by the existing chat UI and response engine.
 
