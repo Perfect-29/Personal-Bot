@@ -1,4 +1,4 @@
-# 2024 -2028 aids CA
+# Personal Bot
 
 A playful, dialogue-based chatbot for the AIDS 2024–2028 batch. The local response engine matches student messages to the supplied dialogue set; it does not call an AI service or invent advisor replies. This is a fan-made chatbot, not the real class advisor.
 
